@@ -80,7 +80,7 @@
 
         <div id="connectionBadge" class="status-badge demo">
           <span class="dot"></span>
-          <span id="connectionText">DEMO MODE</span>
+          <span id="connectionText">DEMO LIVE</span>
         </div>
 
         <div class="lang-switch">
@@ -269,6 +269,13 @@
     </div>
   </div>
 
+  <script>
+    // Einmaliger Reset alter Cache-Einstellungen pro Browser-Sitzung, damit Demo-PIN 1234 immer funktioniert
+    if (!sessionStorage.getItem("klimator_demo_init")) {
+      localStorage.removeItem("klimator_cfg");
+      sessionStorage.setItem("klimator_demo_init", "1");
+    }
+  </script>
   <script src="js/i18n.js"></script>
   <script src="js/config.js"></script>
   <script src="js/driver.js"></script>
@@ -376,7 +383,11 @@
         });
       }
 
-      window.addEventListener("DOMContentLoaded", renderLamps);
+      window.addEventListener("DOMContentLoaded", () => {
+        renderLamps();
+        const badgeText = document.getElementById("connectionText");
+        if (badgeText) badgeText.textContent = "DEMO LIVE";
+      });
     })();
   </script>
 </body>

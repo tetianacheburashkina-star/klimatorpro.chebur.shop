@@ -5,7 +5,7 @@ const DEFAULT_CONFIG = {
   token: "",
   tariff: 0.35,
   lang: "de",
-  pinCode: "7590"
+  pinCode: "1234"
 };
 
 function loadConfig() {

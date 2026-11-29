@@ -1,44 +1,25 @@
 {
-  "name": "KlimaTor OS — Smart Home Control",
-  "short_name": "KlimaTor",
-  "description": "Turnkey Smart Home, Climate & Energy Control Panel by Tech.chebur Pro",
-  "start_url": "./index.html",
-  "scope": "./",
+  "name": "KlimaTorPro Smart Home",
+  "short_name": "KlimaTorPro",
+  "description": "Smart Home Control Panel by Tech.chebur Pro",
+  "start_url": "/panel.html",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0b111e",
   "theme_color": "#0b111e",
-  "lang": "de",
-  "categories": ["utilities", "lifestyle"],
   "icons": [
     {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='42' fill='%230b111e'/><rect x='6' y='6' width='180' height='180' rx='36' fill='none' stroke='%2338bdf8' stroke-width='10'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='Arial,sans-serif' font-weight='bold' font-size='84'>KT</text></svg>",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%230b111e'/><rect x='16' y='16' width='480' height='480' rx='96' fill='none' stroke='%2338bdf8' stroke-width='24'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='Arial,sans-serif' font-weight='bold' font-size='220'>KT</text></svg>",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Full Smart Home",
-      "short_name": "Full Panel",
-      "url": "./panel.html"
-    },
-    {
-      "name": "Apartment Comfort",
-      "short_name": "Apartment",
-      "url": "./panel-apartment.html"
-    },
-    {
-      "name": "House & Climate",
-      "short_name": "House",
-      "url": "./panel-house.html"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

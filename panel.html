@@ -696,7 +696,7 @@
 
         <div class="audio-now-playing">
           <div>
-            <div class="audio-track-title" id="audioTrackTitle">🎻 Klassik Radio (Bach & Classic)</div>
+            <div class="audio-track-title" id="audioTrackTitle">🎻 Klassik Radio (Classic)</div>
             <div class="audio-track-sub" id="audioTrackSub">Stream bereit</div>
           </div>
           <span style="font-size:1.35rem;">🎶</span>
@@ -718,6 +718,8 @@
           <button type="button" class="audio-preset-btn" data-preset="1">🎷 Smooth Jazz</button>
           <button type="button" class="audio-preset-btn" data-preset="2">📻 NDR Info DE</button>
           <button type="button" class="audio-preset-btn" data-preset="3">🎹 Piano Lounge</button>
+          <button type="button" class="audio-preset-btn" data-preset="4">🎸 Rock Radio</button>
+          <button type="button" class="audio-preset-btn" data-preset="5">🎙️ Шансон</button>
         </div>
 
         <audio id="ktWebAudioPlayer" preload="none"></audio>
@@ -1475,14 +1477,14 @@
 
       const RADIO_PRESETS = [
         {
-          title: "🎻 Klassik Radio (Bach & Classic)",
+          title: "🎻 Klassik Radio (Classic)",
           sub: "Klassik Radio Live • 128 kbps",
-          url: "https://stream.klassikradio.de/live/mp3-128/stream.klassikradio.de/"
+          url: "https://klassikr.streamabc.net/klr-krlive-mp3-128-3159164"
         },
         {
-          title: "🎷 Smooth Jazz & Lounge",
-          sub: "Klassik Radio Lounge • 128 kbps",
-          url: "https://stream.klassikradio.de/lounge/mp3-128/stream.klassikradio.de/"
+          title: "🎷 Groove Salad (Lounge)",
+          sub: "SomaFM • 128 kbps",
+          url: "https://ice1.somafm.com/groovesalad-128-mp3"
         },
         {
           title: "📻 NDR Info (Norddeutschland)",
@@ -1491,8 +1493,18 @@
         },
         {
           title: "🎹 Piano & Relax",
-          sub: "Klassik Radio Piano • 128 kbps",
-          url: "https://stream.klassikradio.de/piano/mp3-128/stream.klassikradio.de/"
+          sub: "SomaFM Drone Zone • 128 kbps",
+          url: "https://ice1.somafm.com/dronezone-128-mp3"
+        },
+        {
+          title: "🎸 ROCK ANTENNE",
+          sub: "Rock Radio Live • 128 kbps",
+          url: "https://stream.rockantenne.de/rockantenne/stream/mp3"
+        },
+        {
+          title: "🎙️ Радио Шансон",
+          sub: "Шансон Live • 128 kbps",
+          url: "https://chanson.hostingradio.ru:8041/chanson128.mp3"
         }
       ];
 
@@ -1799,6 +1811,7 @@
         if (zone === "web") {
           if (!ktWebAudioPlayer) return;
           ktWebAudioPlayer.src = preset.url;
+          ktWebAudioPlayer.load();
           ktWebAudioPlayer.volume = (parseInt(audioVolSlider ? audioVolSlider.value : "60", 10) || 60) / 100;
           try {
             await ktWebAudioPlayer.play();

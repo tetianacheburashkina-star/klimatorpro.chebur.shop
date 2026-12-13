@@ -1467,13 +1467,11 @@
     (function () {
       const YA_DOMA_LABEL_ID = "ya_doma";
 
-      function escapeAttr(str) {
-        return String(str ?? "")
-          .replace(/&/g, "&")
-          .replace(/"/g, """)
-          .replace(/</g, "<")
-          .replace(/>/g, ">");
-      }
+     function escapeAttr(str) {
+  const div = document.createElement("div");
+  div.textContent = String(str ?? "");
+  return div.innerHTML.replace(/"/g, "&quot;");
+}
 
       const RADIO_PRESETS = [
         {

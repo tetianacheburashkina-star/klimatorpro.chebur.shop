@@ -1478,33 +1478,39 @@
       const RADIO_PRESETS = [
         {
           title: "🎻 Klassik Radio (Classic)",
-          sub: "Klassik Radio Live • 128 kbps",
-          url: "https://klassikr.streamabc.net/klr-krlive-mp3-128-3159164"
+          sub: "WDR 3 / Klassik Live • 128 kbps",
+          url: "https://wdr-wdr3-live.icecastssl.wdr.de/wdr/wdr3/live/mp3/128/stream.mp3",
+          fallback: "https://dispatcher.rndfnk.com/br/brklassik/live/mp3/mid"
         },
         {
           title: "🎷 Groove Salad (Lounge)",
           sub: "SomaFM • 128 kbps",
-          url: "https://ice1.somafm.com/groovesalad-128-mp3"
+          url: "https://ice1.somafm.com/groovesalad-128-mp3",
+          fallback: "https://ice2.somafm.com/groovesalad-128-mp3"
         },
         {
           title: "📻 NDR Info (Norddeutschland)",
           sub: "NDR Live • 128 kbps",
-          url: "https://icecast.ndr.de/ndr/ndrinfo/niedersachsen/mp3/128/stream.mp3"
+          url: "https://icecast.ndr.de/ndr/ndrinfo/niedersachsen/mp3/128/stream.mp3",
+          fallback: "https://icecast.ndr.de/ndr/ndr2/niedersachsen/mp3/128/stream.mp3"
         },
         {
           title: "🎹 Piano & Relax",
           sub: "SomaFM Drone Zone • 128 kbps",
-          url: "https://ice1.somafm.com/dronezone-128-mp3"
+          url: "https://ice1.somafm.com/dronezone-128-mp3",
+          fallback: "https://ice2.somafm.com/dronezone-128-mp3"
         },
         {
           title: "🎸 ROCK ANTENNE",
           sub: "Rock Radio Live • 128 kbps",
-          url: "https://stream.rockantenne.de/rockantenne/stream/mp3"
+          url: "https://stream.rockantenne.de/rockantenne/stream/mp3",
+          fallback: "https://s1-webradio.rockantenne.de/rockantenne/stream/mp3"
         },
         {
           title: "🎙️ Радио Шансон",
           sub: "Шансон Live • 128 kbps",
-          url: "https://chanson.hostingradio.ru:8041/chanson128.mp3"
+          url: "https://radiorecord.hostingradio.ru/chanson96.aacp",
+          fallback: "https://stream.pcradio.ru/shanson_ru-med"
         }
       ];
 
@@ -1810,8 +1816,8 @@
 
         if (zone === "web") {
           if (!ktWebAudioPlayer) return;
+          ktWebAudioPlayer.pause();
           ktWebAudioPlayer.src = preset.url;
-          ktWebAudioPlayer.load();
           ktWebAudioPlayer.volume = (parseInt(audioVolSlider ? audioVolSlider.value : "60", 10) || 60) / 100;
           try {
             await ktWebAudioPlayer.play();
@@ -1819,6 +1825,18 @@
             updateAudioUI(true);
             addLog(`🎵 Radio: ${preset.title}`);
           } catch (err) {
+            if (preset.fallback) {
+              try {
+                ktWebAudioPlayer.src = preset.fallback;
+                await ktWebAudioPlayer.play();
+                isWebAudioPlaying = true;
+                updateAudioUI(true);
+                addLog(`🎵 Radio (Reserve): ${preset.title}`);
+                return;
+              } catch (err2) {
+                err = err2;
+              }
+            }
             isWebAudioPlaying = false;
             updateAudioUI(false, preset.title, preset.sub);
             addLog(`⚠️ Audio: ${err.message}`);

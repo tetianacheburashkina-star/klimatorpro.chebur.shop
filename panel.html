@@ -930,6 +930,7 @@
       <div class="form-group">
         <label>New Door Lock PIN (4–6 digits)</label>
         <input type="password" id="cfgPinCode" maxlength="6" placeholder="Leave empty to keep current" />
+        <p id="cfgPinError" class="error-text hidden" style="margin-top:4px;font-size:0.78rem;">PIN muss mindestens 4 Ziffern haben!</p>
       </div>
 
       <div class="form-group" style="margin-top:12px;">
@@ -972,7 +973,7 @@
         <button class="close-modal" id="closeAddonModalBtn">✕</button>
       </div>
       <p class="hint-text" id="addonModalHint">Aktivierungscode eingeben (oder 0000 zum Sperren):</p>
-      <input type="text" id="addonCodeInput" maxlength="10" placeholder="Code (2026 / 8888 / 5555 / 3333)" class="pin-input" onkeydown="if(event.key==='Enter') document.getElementById('confirmAddonCodeBtn').click();" />
+      <input type="text" id="addonCodeInput" maxlength="10" placeholder="••••" class="pin-input" onkeydown="if(event.key==='Enter') document.getElementById('confirmAddonCodeBtn').click();" />
       <p id="addonCodeError" class="error-text hidden">Falscher Aktivierungscode!</p>
       <div class="modal-actions">
         <button id="confirmAddonCodeBtn" class="primary-btn">Aktivieren</button>
@@ -1000,7 +1001,7 @@
   <script src="js/driver.js"></script>
   <script src="js/app.js"></script>
 
-  <!-- ПЕРЕВОДЫ ДЛЯ КАМЕР, МУЗЫКИ, СОЛНЕЧНОЙ ПАНЕЛИ, ОБОИХ РЕКЛАМНЫХ СЛОТОВ И ЗАМКОВ (DE / EN / RU) -->
+  <!-- ПЕРЕВОДЫ ДЛЯ КАМЕР, МУЗЫКИ, СОЛНЕЧНОЙ ПАНЕЛИ, ЗАМКА, ОБОИХ РЕКЛАМНЫХ СЛОТОВ И ПЛАТНЫХ МОДУЛЕЙ (DE / EN / RU) -->
   <script>
     (function () {
       const WHATSAPP_PHONE = "4917661566343";
@@ -1019,7 +1020,15 @@
           audioBtnPlay: "▶ Play",
           audioBtnPause: "⏸ Pause",
           audioVol: "Lautstärke",
+          audioReady: "Stream bereit",
           audioWebOpt: "🔊 Web-Radio (Browser / Tablet)",
+          doorLocked: "Verriegelt",
+          doorUnlocked: "Entriegelt",
+          doorDescLocked: "Haustür gesichert (PIN erforderlich)",
+          doorDescUnlocked: "Haustür geöffnet",
+          doorBtnLock: "Tür verriegeln",
+          doorBtnUnlock: "Tür entriegeln",
+          pinShortErr: "PIN muss mindestens 4 Ziffern haben!",
           solarHeading: "Solar & Speicher",
           solarGrid: "⚡ Eigenverbrauch & Netz",
           solarBat: "Heimspeicher (Akku)",
@@ -1076,7 +1085,15 @@
           audioBtnPlay: "▶ Play",
           audioBtnPause: "⏸ Pause",
           audioVol: "Volume",
+          audioReady: "Stream ready",
           audioWebOpt: "🔊 Web Radio (Browser / Tablet)",
+          doorLocked: "Locked",
+          doorUnlocked: "Unlocked",
+          doorDescLocked: "Front door secured (PIN required)",
+          doorDescUnlocked: "Front door unlocked",
+          doorBtnLock: "Lock door",
+          doorBtnUnlock: "Unlock door",
+          pinShortErr: "PIN must be at least 4 digits!",
           solarHeading: "Solar & Battery",
           solarGrid: "⚡ Self-Consumption & Grid",
           solarBat: "Home Battery",
@@ -1133,7 +1150,15 @@
           audioBtnPlay: "▶ Играть",
           audioBtnPause: "⏸ Пауза",
           audioVol: "Громкость",
+          audioReady: "Поток готов",
           audioWebOpt: "🔊 Встроенное радио (Браузер / Планшет)",
+          doorLocked: "Заблокировано",
+          doorUnlocked: "Открыто",
+          doorDescLocked: "Входная дверь закрыта (нужен PIN)",
+          doorDescUnlocked: "Входная дверь открыта",
+          doorBtnLock: "Закрыть дверь",
+          doorBtnUnlock: "Открыть дверь",
+          pinShortErr: "PIN должен содержать минимум 4 цифры!",
           solarHeading: "Солнечная станция",
           solarGrid: "⚡ Своя генерация и сеть",
           solarBat: "Домашний аккумулятор",
@@ -1212,6 +1237,8 @@
         const webOpt = document.querySelector('#audioZoneSelect option[value="web"]');
         if (webOpt) webOpt.textContent = d.audioWebOpt;
 
+        setTxt("cfgPinError", d.pinShortErr);
+
         setTxt("solarCardHeading", d.solarHeading);
         setTxt("solarGridStatus", d.solarGrid);
         setTxt("solarBatLabel", d.solarBat);
@@ -1253,6 +1280,9 @@
 
         if (typeof window.ktReapplyLocks === "function") {
           window.ktReapplyLocks();
+        }
+        if (typeof window.ktRefreshLockUI === "function") {
+          window.ktRefreshLockUI();
         }
       };
 
@@ -1435,6 +1465,14 @@
     (function () {
       const YA_DOMA_LABEL_ID = "ya_doma";
 
+      function escapeAttr(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&")
+          .replace(/"/g, """)
+          .replace(/</g, "<")
+          .replace(/>/g, ">");
+      }
+
       const RADIO_PRESETS = [
         {
           title: "🎻 Klassik Radio (Bach & Classic)",
@@ -1459,6 +1497,8 @@
       ];
 
       const DEFAULTS = {
+        brandName: "KlimaTor",
+        tariff: 0.35,
         mode: "demo",
         url: "",
         haUrl: "",
@@ -1477,6 +1517,8 @@
       const EXT_IGNORE_RE = /^sensor\.(backup_|sun_|date|time|uptime|last_boot)|_(next_dawn|next_dusk|next_midnight|next_noon|next_rising|next_setting)$/i;
       let showAllExtEntities = false;
 
+      const brandTitle = document.getElementById("brandTitle");
+      const cfgBrandName = document.getElementById("cfgBrandName");
       const cfgMode = document.getElementById("cfgMode");
       const gatewayFields = document.getElementById("gatewayFields");
       const tuyaFields = document.getElementById("tuyaFields");
@@ -1548,6 +1590,7 @@
       const cfgTuyaBlindsId = document.getElementById("cfgTuyaBlindsId");
       const cfgTuyaLockId = document.getElementById("cfgTuyaLockId");
       const cfgPinCode = document.getElementById("cfgPinCode");
+      const cfgPinError = document.getElementById("cfgPinError");
       const cfgTariff = document.getElementById("cfgTariff");
       const scanBtn = document.getElementById("scanTuyaDevicesBtn");
       const discoveredBox = document.getElementById("discoveredDevicesBox");
@@ -1579,6 +1622,8 @@
       let isWebAudioPlaying = false;
 
       let state = {
+        brandName: DEFAULTS.brandName,
+        tariff: DEFAULTS.tariff,
         mode: DEFAULTS.mode,
         url: DEFAULTS.url,
         haUrl: DEFAULTS.haUrl,
@@ -1605,7 +1650,7 @@
 
       /* ===================== СОЛНЕЧНАЯ ПАНЕЛЬ И БАТАРЕЯ ===================== */
       function updateSolarCardFromHA() {
-        const tariff = parseFloat(cfgTariff ? cfgTariff.value : "0.35") || 0.35;
+        const tariff = parseFloat(cfgTariff ? cfgTariff.value : state.tariff) || 0.35;
 
         const pvPowerSensor = lastHAStatesCache.find(s =>
           s.entity_id.startsWith("sensor.") &&
@@ -1684,11 +1729,12 @@
           audioPause: "Pause",
           audioPlay: "● Live",
           audioBtnPlay: "▶ Play",
-          audioBtnPause: "⏸ Pause"
+          audioBtnPause: "⏸ Pause",
+          audioReady: "Stream bereit"
         };
         const preset = RADIO_PRESETS[currentPresetIndex] || RADIO_PRESETS[0];
         if (audioTrackTitle) audioTrackTitle.textContent = titleOverride || preset.title;
-        if (audioTrackSub) audioTrackSub.textContent = subOverride || preset.sub;
+        if (audioTrackSub) audioTrackSub.textContent = subOverride || (playing ? preset.sub : d.audioReady);
         if (audioStateBadge) {
           audioStateBadge.textContent = playing ? d.audioPlay : d.audioPause;
           audioStateBadge.classList.toggle("secure", playing);
@@ -1717,7 +1763,7 @@
         let html = `<option value="web">${d.audioWebOpt}</option>`;
         players.forEach(p => {
           const name = p.attributes?.friendly_name || p.entity_id;
-          html += `<option value="${p.entity_id}">🏠 HA: ${name} (${p.state})</option>`;
+          html += `<option value="${escapeAttr(p.entity_id)}">🏠 HA: ${escapeAttr(name)} (${escapeAttr(p.state)})</option>`;
         });
         audioZoneSelect.innerHTML = html;
         if ([...audioZoneSelect.options].some(o => o.value === prevVal)) {
@@ -1901,21 +1947,32 @@
 
       function updateLockUI(unlocked) {
         isDoorUnlocked = Boolean(unlocked);
+        const d = typeof window.getKtExtraDict === "function" ? window.getKtExtraDict() : {
+          doorLocked: "Verriegelt",
+          doorUnlocked: "Entriegelt",
+          doorDescLocked: "Haustür gesichert (PIN erforderlich)",
+          doorDescUnlocked: "Haustür geöffnet",
+          doorBtnLock: "Tür verriegeln",
+          doorBtnUnlock: "Tür entriegeln"
+        };
+
         if (lockStatusBadge) {
-          lockStatusBadge.textContent = isDoorUnlocked ? "Entriegelt" : "Verriegelt";
+          lockStatusBadge.textContent = isDoorUnlocked ? d.doorUnlocked : d.doorLocked;
           lockStatusBadge.classList.toggle("secure", !isDoorUnlocked);
         }
         if (lockIcon) lockIcon.textContent = isDoorUnlocked ? "🔓" : "🔒";
         if (lockDesc) {
-          lockDesc.textContent = isDoorUnlocked
-            ? "Haustür geöffnet"
-            : "Haustür gesichert (PIN erforderlich)";
+          lockDesc.textContent = isDoorUnlocked ? d.doorDescUnlocked : d.doorDescLocked;
         }
         if (toggleLockBtn) {
-          toggleLockBtn.textContent = isDoorUnlocked ? "Tür verriegeln" : "Tür entriegeln";
+          toggleLockBtn.textContent = isDoorUnlocked ? d.doorBtnLock : d.doorBtnUnlock;
           toggleLockBtn.classList.toggle("danger", !isDoorUnlocked);
         }
       }
+
+      window.ktRefreshLockUI = function () {
+        updateLockUI(isDoorUnlocked);
+      };
 
       function openPinModal() {
         if (!pinModal) return;
@@ -1935,6 +1992,8 @@
       }
 
       function loadState() {
+        const savedBrand = localStorage.getItem("kt_brand_name");
+        const savedTariff = localStorage.getItem("kt_tariff");
         const savedMode = localStorage.getItem("kt_custom_mode");
         const savedUrl = localStorage.getItem("kt_tuya_url");
         const savedHaUrl = localStorage.getItem("kt_ha_url");
@@ -1949,6 +2008,10 @@
         } catch (e) {
           mainCfg = {};
         }
+
+        state.brandName = savedBrand || mainCfg.brandName || DEFAULTS.brandName;
+        const parsedTariff = parseFloat(savedTariff ?? mainCfg.tariff);
+        state.tariff = !isNaN(parsedTariff) && parsedTariff > 0 ? parsedTariff : DEFAULTS.tariff;
 
         state.mode = savedMode || mainCfg.mode || DEFAULTS.mode;
         state.url = (savedUrl && savedUrl.startsWith("http")) ? savedUrl : DEFAULTS.url;
@@ -1998,6 +2061,8 @@
       }
 
       function saveState() {
+        localStorage.setItem("kt_brand_name", state.brandName);
+        localStorage.setItem("kt_tariff", String(state.tariff));
         localStorage.setItem("kt_custom_mode", state.mode);
         localStorage.setItem("kt_tuya_url", state.url);
         localStorage.setItem("kt_ha_url", state.haUrl);
@@ -2019,6 +2084,8 @@
         } catch (e) {
           mainCfg = {};
         }
+        mainCfg.brandName = state.brandName;
+        mainCfg.tariff = state.tariff;
         mainCfg.mode = state.mode;
         mainCfg.url = state.haUrl;
         mainCfg.token = state.haToken;
@@ -2027,19 +2094,23 @@
       }
 
       function syncModeVisibility() {
-        const isDemo = cfgMode.value === "demo";
-        [gatewayFields, tuyaFields, shellyFields].forEach(el => {
-          if (!el) return;
-          if (isDemo) el.classList.add("hidden");
-          else el.classList.remove("hidden");
-        });
+        const mode = cfgMode.value;
+        const isDemo = mode === "demo";
+
+        if (gatewayFields) {
+          gatewayFields.classList.toggle("hidden", !(mode === "local" || mode === "cloud"));
+        }
+        if (tuyaFields) {
+          tuyaFields.classList.toggle("hidden", mode !== "tuya");
+        }
+        if (shellyFields) {
+          shellyFields.classList.toggle("hidden", mode !== "shelly");
+        }
         if (haExtSection) {
-          if (isDemo) haExtSection.classList.add("hidden");
-          else haExtSection.classList.remove("hidden");
+          haExtSection.classList.toggle("hidden", isDemo);
         }
         if (haCamerasSection) {
-          if (isDemo && state.cameras.length === 0) haCamerasSection.classList.add("hidden");
-          else haCamerasSection.classList.remove("hidden");
+          haCamerasSection.classList.remove("hidden");
         }
       }
 
@@ -2142,7 +2213,7 @@
         if (cctvCameraSelect) {
           cctvCameraSelect.innerHTML = cams.length === 0
             ? `<option value="">— 0 —</option>`
-            : cams.map((c, idx) => `<option value="${idx}">📹 ${c.name} [${c.protocol.toUpperCase()}]</option>`).join("");
+            : cams.map((c, idx) => `<option value="${idx}">📹 ${escapeAttr(c.name)} [${escapeAttr(c.protocol.toUpperCase())}]</option>`).join("");
 
           if (cams.length > 0) {
             if (state.selectedCamIndex >= cams.length) state.selectedCamIndex = 0;
@@ -2321,46 +2392,46 @@
         const unit = item.attributes?.unit_of_measurement ? ` ${item.attributes.unit_of_measurement}` : "";
         const stateText = `${item.state}${unit}`;
 
-        let controlsHtml = `<div style="font-size:0.95rem;font-weight:700;color:#38bdf8;margin-top:6px;">${stateText}</div>`;
+        let controlsHtml = `<div style="font-size:0.95rem;font-weight:700;color:#38bdf8;margin-top:6px;">${escapeAttr(stateText)}</div>`;
 
         if (domain === "climate") {
           const target = item.attributes?.temperature ?? 21;
           controlsHtml = `
-            <div style="font-size:0.85rem;color:#cbd5e1;margin-top:6px;">State: <strong>${item.state}</strong> • Target: <strong>${target}</strong>°C</div>
+            <div style="font-size:0.85rem;color:#cbd5e1;margin-top:6px;">State: <strong>${escapeAttr(item.state)}</strong> • Target: <strong>${target}</strong>°C</div>
             <div style="display:flex;gap:6px;align-items:center;margin-top:8px;">
               <input type="number" step="0.5" min="5" max="35" value="${target}"
-                onchange="window.haExtSetTemp('${id}', this.value)"
+                onchange="window.haExtSetTemp('${escapeAttr(id)}', this.value)"
                 style="width:82px;padding:5px 8px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;" />
-              <button type="button" class="mini-btn" onclick="window.haExtSetTemp('${id}', ${parseFloat(target) + 0.5})">+0.5°</button>
-              <button type="button" class="mini-btn" onclick="window.haExtSetTemp('${id}', ${parseFloat(target) - 0.5})">-0.5°</button>
+              <button type="button" class="mini-btn" onclick="window.haExtSetTemp('${escapeAttr(id)}', ${parseFloat(target) + 0.5})">+0.5°</button>
+              <button type="button" class="mini-btn" onclick="window.haExtSetTemp('${escapeAttr(id)}', ${parseFloat(target) - 0.5})">-0.5°</button>
             </div>
           `;
         } else if (domain === "cover") {
           const pos = typeof item.attributes?.current_position === "number" ? item.attributes.current_position : 50;
           controlsHtml = `
-            <div style="font-size:0.85rem;color:#cbd5e1;margin-top:6px;">Status: <strong>${item.state}</strong> (${pos}%)</div>
+            <div style="font-size:0.85rem;color:#cbd5e1;margin-top:6px;">Status: <strong>${escapeAttr(item.state)}</strong> (${pos}%)</div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-              <button type="button" class="mini-btn" onclick="window.haExtCoverAction('${id}', 'open_cover')">Open</button>
-              <button type="button" class="mini-btn" onclick="window.haExtCoverAction('${id}', 'close_cover')">Close</button>
+              <button type="button" class="mini-btn" onclick="window.haExtCoverAction('${escapeAttr(id)}', 'open_cover')">Open</button>
+              <button type="button" class="mini-btn" onclick="window.haExtCoverAction('${escapeAttr(id)}', 'close_cover')">Close</button>
             </div>
             <input type="range" min="0" max="100" step="5" value="${pos}" class="slider" style="margin-top:8px;"
-              onchange="window.haExtCoverPos('${id}', this.value)" />
+              onchange="window.haExtCoverPos('${escapeAttr(id)}', this.value)" />
           `;
         } else if (domain === "lock") {
           const isLocked = item.state === "locked";
           controlsHtml = `
             <div style="font-size:0.85rem;color:#cbd5e1;margin-top:6px;">Status: <strong>${isLocked ? "🔒 Locked" : "🔓 Unlocked"}</strong></div>
             <div style="display:flex;gap:6px;margin-top:8px;">
-              <button type="button" class="mini-btn" onclick="window.haExtLockAction('${id}', true)">Lock</button>
-              <button type="button" class="mini-btn danger" onclick="window.haExtLockAction('${id}', false)">Unlock</button>
+              <button type="button" class="mini-btn" onclick="window.haExtLockAction('${escapeAttr(id)}', true)">Lock</button>
+              <button type="button" class="mini-btn danger" onclick="window.haExtLockAction('${escapeAttr(id)}', false)">Unlock</button>
             </div>
           `;
         }
 
         return `
           <div class="lamp-item">
-            <div class="lamp-title">${name}</div>
-            <div class="lamp-sub">${id}</div>
+            <div class="lamp-title">${escapeAttr(name)}</div>
+            <div class="lamp-sub">${escapeAttr(id)}</div>
             ${controlsHtml}
           </div>
         `;
@@ -2636,8 +2707,8 @@
           item.innerHTML = `
             <div class="lamp-item-top">
               <div>
-                <div class="lamp-title">💡 ${lamp.name}</div>
-                <div class="lamp-sub">${subLabel}</div>
+                <div class="lamp-title">💡 ${escapeAttr(lamp.name)}</div>
+                <div class="lamp-sub">${escapeAttr(subLabel)}</div>
               </div>
               <label class="switch">
                 <input type="checkbox" data-lamp-idx="${idx}" class="lamp-switch-cb" ${lamp.on ? "checked" : ""} />
@@ -2726,8 +2797,8 @@
         const row = document.createElement("div");
         row.className = "lamp-cfg-row";
         row.innerHTML = `
-          <input type="text" placeholder="Room / Name" value="${name}" class="cfg-ha-name" />
-          <input type="text" placeholder="light.living_room" value="${entityId}" class="cfg-ha-id" />
+          <input type="text" placeholder="Room / Name" value="${escapeAttr(name)}" class="cfg-ha-name" />
+          <input type="text" placeholder="light.living_room" value="${escapeAttr(entityId)}" class="cfg-ha-id" />
           <button type="button" class="mini-btn danger">✕</button>
         `;
         row.querySelector("button").addEventListener("click", () => row.remove());
@@ -2745,7 +2816,7 @@
         const row = document.createElement("div");
         row.className = "cam-cfg-row";
         row.innerHTML = `
-          <input type="text" placeholder="Name" value="${name}" class="cfg-cam-name" />
+          <input type="text" placeholder="Name" value="${escapeAttr(name)}" class="cfg-cam-name" />
           <select class="cfg-cam-proto">
             <option value="ha" ${protocol === "ha" ? "selected" : ""}>HA Camera</option>
             <option value="mjpeg" ${protocol === "mjpeg" ? "selected" : ""}>MJPEG / HTTP</option>
@@ -2753,7 +2824,7 @@
             <option value="webrtc" ${protocol === "webrtc" ? "selected" : ""}>WebRTC / go2rtc</option>
             <option value="rtsp" ${protocol === "rtsp" ? "selected" : ""}>RTSP (Bridge)</option>
           </select>
-          <input type="text" placeholder="camera.entrance or URL" value="${source}" class="cfg-cam-source" />
+          <input type="text" placeholder="camera.entrance or URL" value="${escapeAttr(source)}" class="cfg-cam-source" />
           <button type="button" class="mini-btn danger">✕</button>
         `;
         row.querySelector("button").addEventListener("click", () => row.remove());
@@ -2788,8 +2859,8 @@
               div.className = "discovered-item";
               div.innerHTML = `
                 <div>
-                  <strong>${isCam ? "📹 " : ""}${friendly}</strong>
-                  <div style="font-size:0.7rem;color:#94a3b8;">${dev.entity_id} • ${dev.state}</div>
+                  <strong>${isCam ? "📹 " : ""}${escapeAttr(friendly)}</strong>
+                  <div style="font-size:0.7rem;color:#94a3b8;">${escapeAttr(dev.entity_id)} • ${escapeAttr(dev.state)}</div>
                 </div>
                 <button type="button" class="mini-btn">+ Add</button>
               `;
@@ -2800,7 +2871,7 @@
               discoveredHaBox.appendChild(div);
             });
           } catch (err) {
-            discoveredHaBox.innerHTML = `❌ HA Error: ${err.message}`;
+            discoveredHaBox.innerHTML = `❌ HA Error: ${escapeAttr(err.message)}`;
           }
         });
       }
@@ -2817,8 +2888,8 @@
         const row = document.createElement("div");
         row.className = "lamp-cfg-row";
         row.innerHTML = `
-          <input type="text" placeholder="Room / Name" value="${name}" class="cfg-lamp-name" />
-          <input type="text" placeholder="Device ID" value="${id}" class="cfg-lamp-id" />
+          <input type="text" placeholder="Room / Name" value="${escapeAttr(name)}" class="cfg-lamp-name" />
+          <input type="text" placeholder="Device ID" value="${escapeAttr(id)}" class="cfg-lamp-id" />
           <button type="button" class="mini-btn danger">✕</button>
         `;
         row.querySelector("button").addEventListener("click", () => row.remove());
@@ -2834,8 +2905,8 @@
         const row = document.createElement("div");
         row.className = "shelly-cfg-row";
         row.innerHTML = `
-          <input type="text" placeholder="Room" value="${name}" class="cfg-sh-name" />
-          <input type="text" placeholder="192.168.1.41" value="${ip}" class="cfg-sh-ip" />
+          <input type="text" placeholder="Room" value="${escapeAttr(name)}" class="cfg-sh-name" />
+          <input type="text" placeholder="192.168.1.41" value="${escapeAttr(ip)}" class="cfg-sh-ip" />
           <select class="cfg-sh-gen">
             <option value="2" ${gen === 2 ? "selected" : ""}>Gen2+</option>
             <option value="1" ${gen === 1 ? "selected" : ""}>Gen1</option>
@@ -2870,8 +2941,8 @@
             div.className = "discovered-item";
             div.innerHTML = `
               <div>
-                <strong>${dev.name || "Device"}</strong>
-                <div style="font-size:0.7rem;color:#94a3b8;">ID: ${dev.id}</div>
+                <strong>${escapeAttr(dev.name || "Device")}</strong>
+                <div style="font-size:0.7rem;color:#94a3b8;">ID: ${escapeAttr(dev.id)}</div>
               </div>
               <button type="button" class="mini-btn">+ Add</button>
             `;
@@ -2879,12 +2950,33 @@
             discoveredBox.appendChild(div);
           });
         } catch (err) {
-          discoveredBox.innerHTML = `❌ Error: ${err.message}`;
+          discoveredBox.innerHTML = `❌ Error: ${escapeAttr(err.message)}`;
         }
       });
 
       saveBtn.addEventListener("click", (e) => {
         e.stopImmediatePropagation();
+
+        if (cfgPinError) cfgPinError.classList.add("hidden");
+
+        const rawPinInput = cfgPinCode ? cfgPinCode.value.trim() : "";
+        if (rawPinInput.length > 0) {
+          const digitsOnly = rawPinInput.replace(/\D/g, "");
+          if (digitsOnly.length < 4) {
+            if (cfgPinError) cfgPinError.classList.remove("hidden");
+            if (cfgPinCode) cfgPinCode.focus();
+            return;
+          }
+          setLockPin(digitsOnly);
+          if (cfgPinCode) cfgPinCode.value = "";
+        }
+
+        const newBrand = cfgBrandName ? cfgBrandName.value.trim() : "";
+        state.brandName = newBrand || DEFAULTS.brandName;
+        if (brandTitle) brandTitle.textContent = state.brandName;
+
+        const parsedTariff = parseFloat(cfgTariff ? cfgTariff.value : "");
+        state.tariff = !isNaN(parsedTariff) && parsedTariff > 0 ? parsedTariff : DEFAULTS.tariff;
 
         state.mode = cfgMode.value;
         state.url = cfgTuyaUrl.value.trim().replace(/\/$/, "");
@@ -2944,14 +3036,6 @@
         state.blindsId = cfgTuyaBlindsId.value.trim();
         state.lockId = cfgTuyaLockId.value.trim();
         state.shellyClimateIp = cfgShellyClimateIp.value.trim();
-
-        const rawPinInput = cfgPinCode ? cfgPinCode.value.trim() : "";
-        if (rawPinInput.length > 0) {
-          const digitsOnly = rawPinInput.replace(/\D/g, "");
-          if (digitsOnly.length < 4) return;
-          setLockPin(digitsOnly);
-          if (cfgPinCode) cfgPinCode.value = "";
-        }
 
         saveState();
         renderDashboardLamps();
@@ -3095,6 +3179,9 @@
 
       window.addEventListener("DOMContentLoaded", () => {
         loadState();
+        if (brandTitle) brandTitle.textContent = state.brandName;
+        if (cfgBrandName) cfgBrandName.value = state.brandName;
+        if (cfgTariff) cfgTariff.value = String(state.tariff);
         cfgMode.value = state.mode;
         cfgUrl.value = state.haUrl;
         cfgToken.value = state.haToken;

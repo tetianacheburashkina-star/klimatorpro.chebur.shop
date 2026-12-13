@@ -344,6 +344,65 @@
       display: block;
     }
 
+    /* РЕКЛАМНЫЙ СЛОТ РАСШИРЕНИЙ */
+    .promo-slot-card {
+      background: linear-gradient(155deg, rgba(14, 165, 233, 0.12), rgba(16, 185, 129, 0.08));
+      border: 1px dashed rgba(56, 189, 248, 0.48) !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .promo-badge {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .promo-lead {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.42;
+      margin: 4px 0 10px;
+    }
+    .promo-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .promo-list li {
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .promo-cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #0ea5e9, #10b981);
+      color: #042f2e;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-decoration: none;
+      text-align: center;
+    }
+    .promo-cta-btn:hover { opacity: 0.92; }
+
     /* КОММЕРЧЕСКИЙ ЗАМОК НА ПЛАТНЫЕ МОДУЛИ (ДЛЯ СБОРКИ APK НА ПРОДАЖУ) */
     .card.module-locked {
       position: relative;
@@ -453,7 +512,7 @@
       </div>
     </section>
 
-    <!-- MAIN DASHBOARD GRID (КОММЕРЧЕСКАЯ СБОРКА ПОД APK: ЗАМКИ НА ДВЕРЬ, ВИДЕО, МУЗЫКУ И СОЛЯР) -->
+    <!-- MAIN DASHBOARD GRID (КОММЕРЧЕСКАЯ СБОРКА ПОД APK: ЗАМКИ НА ДВЕРЬ, ВИДЕО, МУЗЫКУ И СОЛЯР + РЕКЛАМНЫЙ СЛОТ) -->
     <main class="dashboard-grid">
       <!-- 1. CLIMATE & HEATING (ОТКРЫТО В БАЗЕ) -->
       <article class="card" data-module="climate">
@@ -668,6 +727,29 @@
           <button type="button" class="mode-btn" data-solar-mode="eco" id="solarModeEco">🌙 Sparmodus</button>
         </div>
       </article>
+
+      <!-- 8. РЕКЛАМНЫЙ БЛОК РАСШИРЕНИЙ (МНОГОЯЗЫЧНЫЙ DE / EN / RU) -->
+      <article class="card promo-slot-card" data-module="promo">
+        <div>
+          <div class="card-header">
+            <h2>✨ <span id="promoTitle">Ihr Wunsch-Modul</span></h2>
+            <span class="promo-badge" id="promoBadge">CUSTOM PRO</span>
+          </div>
+          <p class="promo-lead" id="promoLead">
+            Dieser Platz gehört Ihren Ideen! Wir integrieren beliebige Geräte direkt in Ihr Panel:
+          </p>
+          <ul class="promo-list" id="promoList">
+            <li>🌿 Gartenbewässerung & Bodenfeuchte</li>
+            <li>🌬️ Luftqualität (CO₂) & Wohnraumlüftung</li>
+            <li>🚗 Garagentor, Hof & E-Auto Wallbox</li>
+            <li>🏊 Sauna, Pool & Fußbodenheizung</li>
+            <li>🤖 Sprachsteuerung & Profi-Szenarien</li>
+          </ul>
+        </div>
+        <a id="promoCtaBtn" href="https://wa.me/4917661566343" target="_blank" rel="noopener" class="promo-cta-btn">
+          💬 Wunsch-Modul anfragen (WhatsApp)
+        </a>
+      </article>
     </main>
 
     <!-- EXTENDED HA ENTITIES (ФИЛЬТР СЛУЖЕБНОГО МУСОРА + СВОРАЧИВАНИЕ) -->
@@ -862,9 +944,11 @@
   <script src="js/driver.js"></script>
   <script src="js/app.js"></script>
 
-  <!-- ПЕРЕВОДЫ ДЛЯ КАМЕР, МУЗЫКИ, СОЛНЕЧНОЙ ПАНЕЛИ И КОММЕРЧЕСКИХ ЗАМКОВ (DE / EN / RU) -->
+  <!-- ПЕРЕВОДЫ ДЛЯ КАМЕР, МУЗЫКИ, СОЛНЕЧНОЙ ПАНЕЛИ, РЕКЛАМНОГО СЛОТА И КОММЕРЧЕСКИХ ЗАМКОВ (DE / EN / RU) -->
   <script>
     (function () {
+      const WHATSAPP_PHONE = "4917661566343";
+
       const EXTRA_I18N = {
         de: {
           cctvHeading: "Videoüberwachung",
@@ -888,6 +972,18 @@
           solarAuto: "⚡ Auto",
           solarCharge: "🔋 Laden",
           solarEco: "🌙 Sparmodus",
+          promoTitle: "Ihr Wunsch-Modul",
+          promoBadge: "CUSTOM PRO",
+          promoLead: "Dieser Platz gehört Ihren Ideen! Wir integrieren beliebige Geräte direkt in Ihr Panel:",
+          promoItems: [
+            "🌿 Gartenbewässerung & Bodenfeuchte",
+            "🌬️ Luftqualität (CO₂) & Wohnraumlüftung",
+            "🚗 Garagentor, Hof & E-Auto Wallbox",
+            "🏊 Sauna, Pool & Fußbodenheizung",
+            "🤖 Sprachsteuerung & Profi-Szenarien"
+          ],
+          promoCta: "💬 Wunsch-Modul anfragen (WhatsApp)",
+          promoWaText: "Hallo! Ich interessiere mich für ein individuelles Zusatzmodul (Bewässerung / Lüftung / Garage / Sauna) im KlimaTor Panel.",
           lockDesc: "Optionale Erweiterung. Bestellen Sie die Freischaltung oder geben Sie Ihren Code ein.",
           lockWaBtn: "💬 Per WhatsApp bestellen",
           lockCodeBtn: "🔑 Code eingeben",
@@ -923,6 +1019,18 @@
           solarAuto: "⚡ Auto",
           solarCharge: "🔋 Charge",
           solarEco: "🌙 Eco Save",
+          promoTitle: "Custom Expansion Slot",
+          promoBadge: "CUSTOM PRO",
+          promoLead: "Reserve this space for your home! We integrate any smart equipment directly into your panel:",
+          promoItems: [
+            "🌿 Garden Irrigation & Soil Moisture",
+            "🌬️ Air Quality (CO₂) & Home Ventilation",
+            "🚗 Garage Door, Gate & EV Wallbox",
+            "🏊 Sauna, Pool & Floor Heating",
+            "🤖 Voice Control & Pro Automations"
+          ],
+          promoCta: "💬 Request Custom Module (WhatsApp)",
+          promoWaText: "Hello! I would like to order a custom module (Irrigation / Ventilation / Garage / Sauna) for my KlimaTor Panel.",
           lockDesc: "Optional paid add-on. Order activation or enter your unlock code.",
           lockWaBtn: "💬 Order via WhatsApp",
           lockCodeBtn: "🔑 Enter Code",
@@ -958,6 +1066,18 @@
           solarAuto: "⚡ Авто",
           solarCharge: "🔋 Заряд АКБ",
           solarEco: "🌙 Эконом",
+          promoTitle: "Ваш будущий модуль",
+          promoBadge: "ПОД ЗАКАЗ",
+          promoLead: "Это место для ваших задач! Подключим любое оборудование дома прямо в эту панель:",
+          promoItems: [
+            "🌿 Сад, автополив и влажность почвы",
+            "🌬️ Качество воздуха (CO₂) и вентиляция",
+            "🚗 Въездные ворота, гараж и зарядка авто",
+            "🏊 Бассейн, сауна и тёплый пол",
+            "🤖 Голосовое управление и сценарии"
+          ],
+          promoCta: "💬 Заказать свой модуль (WhatsApp)",
+          promoWaText: "Здравствуйте! Хочу заказать индивидуальный модуль (Автополив / Вентиляция / Ворота / Сауна) для панели KlimaTor.",
           lockDesc: "Опция доступна за дополнительную плату. Закажите подключение или введите код активации.",
           lockWaBtn: "💬 Заказать в WhatsApp",
           lockCodeBtn: "🔑 Ввести код",
@@ -1014,6 +1134,19 @@
         setTxt("solarModeAuto", d.solarAuto);
         setTxt("solarModeCharge", d.solarCharge);
         setTxt("solarModeEco", d.solarEco);
+
+        setTxt("promoTitle", d.promoTitle);
+        setTxt("promoBadge", d.promoBadge);
+        setTxt("promoLead", d.promoLead);
+        const promoList = document.getElementById("promoList");
+        if (promoList && Array.isArray(d.promoItems)) {
+          promoList.innerHTML = d.promoItems.map(item => `<li>${item}</li>`).join("");
+        }
+        const promoCta = document.getElementById("promoCtaBtn");
+        if (promoCta) {
+          promoCta.textContent = d.promoCta;
+          promoCta.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(d.promoWaText)}`;
+        }
 
         setTxt("addonModalHint", d.modalHint);
         setTxt("addonCodeError", d.modalErr);

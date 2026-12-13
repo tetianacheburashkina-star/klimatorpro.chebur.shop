@@ -344,7 +344,7 @@
       display: block;
     }
 
-    /* РЕКЛАМНЫЙ СЛОТ РАСШИРЕНИЙ */
+    /* БЛОК №8: ВЫБОР ДОПОЛНИТЕЛЬНЫХ МОДУЛЕЙ ПОД ЗАКАЗ */
     .promo-slot-card {
       background: linear-gradient(155deg, rgba(14, 165, 233, 0.12), rgba(16, 185, 129, 0.08));
       border: 1px dashed rgba(56, 189, 248, 0.48) !important;
@@ -402,6 +402,41 @@
       text-align: center;
     }
     .promo-cta-btn:hover { opacity: 0.92; }
+
+    /* БЛОК №9: МЕСТО ДЛЯ ВНЕШНИХ РЕКЛАМОДАТЕЛЕЙ (AD SPACE) */
+    .ad-space-card {
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.08));
+      border: 1px dashed rgba(245, 158, 11, 0.55) !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ad-space-badge {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fbbf24;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .ad-space-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-decoration: none;
+      text-align: center;
+    }
+    .ad-space-cta:hover { opacity: 0.92; }
 
     /* КОММЕРЧЕСКИЙ ЗАМОК НА ПЛАТНЫЕ МОДУЛИ (ДЛЯ СБОРКИ APK НА ПРОДАЖУ) */
     .card.module-locked {
@@ -512,7 +547,7 @@
       </div>
     </section>
 
-    <!-- MAIN DASHBOARD GRID (КОММЕРЧЕСКАЯ СБОРКА ПОД APK: ЗАМКИ НА ДВЕРЬ, ВИДЕО, МУЗЫКУ И СОЛЯР + РЕКЛАМНЫЙ СЛОТ) -->
+    <!-- MAIN DASHBOARD GRID -->
     <main class="dashboard-grid">
       <!-- 1. CLIMATE & HEATING (ОТКРЫТО В БАЗЕ) -->
       <article class="card" data-module="climate">
@@ -728,7 +763,7 @@
         </div>
       </article>
 
-      <!-- 8. РЕКЛАМНЫЙ БЛОК РАСШИРЕНИЙ (МНОГОЯЗЫЧНЫЙ DE / EN / RU) -->
+      <!-- 8. ВЫБОР ДОПОЛНИТЕЛЬНЫХ МОДУЛЕЙ ПОД ЗАКАЗ (DE / EN / RU) -->
       <article class="card promo-slot-card" data-module="promo">
         <div>
           <div class="card-header">
@@ -748,6 +783,27 @@
         </div>
         <a id="promoCtaBtn" href="https://wa.me/4917661566343" target="_blank" rel="noopener" class="promo-cta-btn">
           💬 Wunsch-Modul anfragen (WhatsApp)
+        </a>
+      </article>
+
+      <!-- 9. МЕСТО ДЛЯ ВНЕШНИХ РЕКЛАМОДАТЕЛЕЙ (AD SPACE • DE / EN / RU) -->
+      <article class="card ad-space-card" data-module="adspace">
+        <div>
+          <div class="card-header">
+            <h2>📢 <span id="adTitle">Werbefläche frei</span></h2>
+            <span class="ad-space-badge" id="adBadge">WERBUNG</span>
+          </div>
+          <p class="promo-lead" id="adLead">
+            Platzieren Sie Ihre Werbung direkt auf dem Startbildschirm der KlimaTor Smart-Home-App:
+          </p>
+          <ul class="promo-list" id="adList">
+            <li>👁️ Tägliche Sichtbarkeit bei Haus- & Wohnungsbesitzern</li>
+            <li>🔗 Ihr Banner, Logo & direkter Link zur Website</li>
+            <li>📍 Ideal für Handwerker, Shops & lokale Services</li>
+          </ul>
+        </div>
+        <a id="adCtaBtn" href="https://wa.me/4917661566343" target="_blank" rel="noopener" class="ad-space-cta">
+          💬 Werbeplatz anfragen (WhatsApp)
         </a>
       </article>
     </main>
@@ -944,7 +1000,7 @@
   <script src="js/driver.js"></script>
   <script src="js/app.js"></script>
 
-  <!-- ПЕРЕВОДЫ ДЛЯ КАМЕР, МУЗЫКИ, СОЛНЕЧНОЙ ПАНЕЛИ, РЕКЛАМНОГО СЛОТА И КОММЕРЧЕСКИХ ЗАМКОВ (DE / EN / RU) -->
+  <!-- ПЕРЕВОДЫ ДЛЯ КАМЕР, МУЗЫКИ, СОЛНЕЧНОЙ ПАНЕЛИ, ОБОИХ РЕКЛАМНЫХ СЛОТОВ И ЗАМКОВ (DE / EN / RU) -->
   <script>
     (function () {
       const WHATSAPP_PHONE = "4917661566343";
@@ -984,6 +1040,16 @@
           ],
           promoCta: "💬 Wunsch-Modul anfragen (WhatsApp)",
           promoWaText: "Hallo! Ich interessiere mich für ein individuelles Zusatzmodul (Bewässerung / Lüftung / Garage / Sauna) im KlimaTor Panel.",
+          adTitle: "Werbefläche frei",
+          adBadge: "WERBUNG",
+          adLead: "Platzieren Sie Ihre Werbung direkt auf dem Startbildschirm der KlimaTor Smart-Home-App:",
+          adItems: [
+            "👁️ Tägliche Sichtbarkeit bei Haus- & Wohnungsbesitzern",
+            "🔗 Ihr Banner, Logo & direkter Link zur Website",
+            "📍 Ideal für Handwerker, Shops & lokale Services"
+          ],
+          adCta: "💬 Werbeplatz anfragen (WhatsApp)",
+          adWaText: "Hallo! Ich möchte Werbung in der KlimaTor App schalten. Bitte senden Sie mir Konditionen und Preise.",
           lockDesc: "Optionale Erweiterung. Bestellen Sie die Freischaltung oder geben Sie Ihren Code ein.",
           lockWaBtn: "💬 Per WhatsApp bestellen",
           lockCodeBtn: "🔑 Code eingeben",
@@ -1031,6 +1097,16 @@
           ],
           promoCta: "💬 Request Custom Module (WhatsApp)",
           promoWaText: "Hello! I would like to order a custom module (Irrigation / Ventilation / Garage / Sauna) for my KlimaTor Panel.",
+          adTitle: "Ad Space Available",
+          adBadge: "AD SLOT",
+          adLead: "Place your advertisement directly on the main screen of the KlimaTor Smart Home App:",
+          adItems: [
+            "👁️ Daily visibility among homeowners & apartment users",
+            "🔗 Your banner, logo & direct link to your website",
+            "📍 Ideal for local services, shops & contractors"
+          ],
+          adCta: "💬 Book Ad Space (WhatsApp)",
+          adWaText: "Hello! I would like to place an advertisement in the KlimaTor App. Please share rates and details.",
           lockDesc: "Optional paid add-on. Order activation or enter your unlock code.",
           lockWaBtn: "💬 Order via WhatsApp",
           lockCodeBtn: "🔑 Enter Code",
@@ -1078,6 +1154,16 @@
           ],
           promoCta: "💬 Заказать свой модуль (WhatsApp)",
           promoWaText: "Здравствуйте! Хочу заказать индивидуальный модуль (Автополив / Вентиляция / Ворота / Сауна) для панели KlimaTor.",
+          adTitle: "Место для вашей рекламы",
+          adBadge: "РЕКЛАМА",
+          adLead: "Разместите рекламу вашего бизнеса прямо на главном экране приложения KlimaTor:",
+          adItems: [
+            "👁️ Ежедневные показы владельцам квартир и домов",
+            "🔗 Ваш баннер, логотип и прямая ссылка на сайт",
+            "📍 Отлично подходит для мастеров, магазинов и сервисов"
+          ],
+          adCta: "💬 Разместить рекламу (WhatsApp)",
+          adWaText: "Здравствуйте! Хочу разместить свою рекламу в приложении KlimaTor. Подскажите условия и стоимость.",
           lockDesc: "Опция доступна за дополнительную плату. Закажите подключение или введите код активации.",
           lockWaBtn: "💬 Заказать в WhatsApp",
           lockCodeBtn: "🔑 Ввести код",
@@ -1146,6 +1232,19 @@
         if (promoCta) {
           promoCta.textContent = d.promoCta;
           promoCta.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(d.promoWaText)}`;
+        }
+
+        setTxt("adTitle", d.adTitle);
+        setTxt("adBadge", d.adBadge);
+        setTxt("adLead", d.adLead);
+        const adList = document.getElementById("adList");
+        if (adList && Array.isArray(d.adItems)) {
+          adList.innerHTML = d.adItems.map(item => `<li>${item}</li>`).join("");
+        }
+        const adCta = document.getElementById("adCtaBtn");
+        if (adCta) {
+          adCta.textContent = d.adCta;
+          adCta.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(d.adWaText)}`;
         }
 
         setTxt("addonModalHint", d.modalHint);

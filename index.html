@@ -173,12 +173,12 @@
   <section id="packages" class="py-16 bg-white px-4">
     <div class="container mx-auto max-w-6xl text-center">
       <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Choose Your Smart Home Package</h2>
-      <p class="text-slate-600 max-w-2xl mx-auto mb-12">Flexible configurations tailored to your home — pay only for the devices you actually need.</p>
+      <p class="text-slate-600 max-w-2xl mx-auto mb-12">Special launch pricing for early adopters — flexible configurations tailored to your home.</p>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <!-- PACKAGE 1: APARTMENT -->
         <div class="bg-slate-50 p-8 rounded-2xl shadow-md border border-slate-200 flex flex-col justify-between">
           <div>
-            <span class="inline-block bg-sky-100 text-sky-700 text-xs font-bold px-3 py-1 rounded-full mb-2">FOR APARTMENTS</span>
+            <span class="inline-block bg-sky-100 text-sky-700 text-xs font-bold px-3 py-1 rounded-full mb-2">FOR APARTMENTS • LAUNCH OFFER</span>
             <h3 class="text-2xl font-bold text-primary mb-3">Apartment Comfort</h3>
             <p class="text-slate-600 mb-6">No drilling or renovation. Smart lighting, sockets, and voice control for everyday comfort.</p>
             <ul class="text-left text-slate-700 mb-6 space-y-2 text-sm">
@@ -189,7 +189,8 @@
             </ul>
           </div>
           <div>
-            <p class="text-4xl font-extrabold text-slate-900 mb-6">from €799</p>
+            <p class="text-sm text-slate-400 line-through mb-1">from €799</p>
+            <p class="text-4xl font-extrabold text-slate-900 mb-6">from €399</p>
             <a href="#contact" class="block bg-primary hover:bg-sky-600 text-white font-bold py-3 px-6 rounded-full transition">Order for Apartment</a>
             <a href="panel-apartment.html" target="_blank" class="block mt-3 text-sm font-semibold text-primary hover:underline">Preview Apartment Panel ↗</a>
           </div>
@@ -198,7 +199,7 @@
         <!-- PACKAGE 2: HOUSE & CLIMATE -->
         <div class="bg-slate-50 p-8 rounded-2xl shadow-xl border-2 border-secondary flex flex-col justify-between">
           <div>
-            <span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-2">MOST POPULAR • HOUSE</span>
+            <span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-2">MOST POPULAR • LAUNCH OFFER</span>
             <h3 class="text-2xl font-bold text-secondary mb-3">House & Climate</h3>
             <p class="text-slate-600 mb-6">Smart heating savings, leak protection, and automated daily routines for houses & large flats.</p>
             <ul class="text-left text-slate-700 mb-6 space-y-2 text-sm">
@@ -210,7 +211,8 @@
             </ul>
           </div>
           <div>
-            <p class="text-4xl font-extrabold text-slate-900 mb-6">from €1,499</p>
+            <p class="text-sm text-slate-400 line-through mb-1">from €1,499</p>
+            <p class="text-4xl font-extrabold text-slate-900 mb-6">from €799</p>
             <a href="#contact" class="block bg-secondary hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-full transition">Order for House</a>
             <a href="panel-house.html" target="_blank" class="block mt-3 text-sm font-semibold text-secondary hover:underline">Preview House Panel ↗</a>
           </div>
@@ -219,7 +221,7 @@
         <!-- PACKAGE 3: FULL PACKAGE -->
         <div class="bg-slate-50 p-8 rounded-2xl shadow-md border border-slate-200 flex flex-col justify-between">
           <div>
-            <span class="inline-block bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full mb-2">ALL-IN-ONE TURNKEY</span>
+            <span class="inline-block bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-full mb-2">ALL-IN-ONE • LAUNCH OFFER</span>
             <h3 class="text-2xl font-bold text-primary mb-3">Full Smart Home</h3>
             <p class="text-slate-600 mb-6">Complete turnkey automation with motorized curtains, energy monitoring, and remote access.</p>
             <ul class="text-left text-slate-700 mb-6 space-y-2 text-sm">
@@ -231,7 +233,8 @@
             </ul>
           </div>
           <div>
-            <p class="text-4xl font-extrabold text-slate-900 mb-6">from €2,999</p>
+            <p class="text-sm text-slate-400 line-through mb-1">from €2,999</p>
+            <p class="text-4xl font-extrabold text-slate-900 mb-6">from €1,499</p>
             <a href="#contact" class="block bg-primary hover:bg-sky-600 text-white font-bold py-3 px-6 rounded-full transition">Order Full Package</a>
             <a href="panel.html" target="_blank" class="block mt-3 text-sm font-semibold text-primary hover:underline">Preview Full Panel ↗</a>
           </div>
@@ -411,11 +414,11 @@
       }
 
       if (text.includes('blind') || text.includes('shutter') || text.includes('curtain') || text.includes('штор') || text.includes('roll') || text.includes('full') || text.includes('полн')) {
-        resText.innerHTML = "<strong>Full Smart Home (from €2,999)</strong> — Complete turnkey setup with motorized curtains/blinds, climate control, energy analytics, and remote access.";
+        resText.innerHTML = "<strong>Full Smart Home (from €1,499)</strong> — Complete turnkey setup with motorized curtains/blinds, climate control, energy analytics, and remote access.";
       } else if (text.includes('heat') || text.includes('climate') || text.includes('отопл') || text.includes('климат') || text.includes('heiz') || text.includes('house') || text.includes('дом') || text.includes('leak')) {
-        resText.innerHTML = "<strong>House & Climate (from €1,499)</strong> — Ideal for houses and large flats with smart radiator heating, leak protection, and automated scenes.";
+        resText.innerHTML = "<strong>House & Climate (from €799)</strong> — Ideal for houses and large flats with smart radiator heating, leak protection, and automated scenes.";
       } else {
-        resText.innerHTML = "<strong>Apartment Comfort (from €799)</strong> — Best for apartments without renovation: smart lighting, sockets, voice control, and KlimaTor dashboard.";
+        resText.innerHTML = "<strong>Apartment Comfort (from €399)</strong> — Best for apartments without renovation: smart lighting, sockets, voice control, and KlimaTor dashboard.";
       }
     });
   </script>

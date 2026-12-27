@@ -177,8 +177,8 @@
           <button class="sos-btn" id="sosTriggerBtn">🚨 <span id="tSosBtn">Позвать на помощь</span></button>
           <button class="sos-reset-btn" id="sosResetBtn">🔕 <span id="tResetSosBtn">Сбросить тревогу</span></button>
           <div class="sos-links">
-            <a class="sos-link call" id="callRelativeBtn" href="tel:+4917661566343">📞 <span id="tCallBtn">Позвонить</span></a>
-            <a class="sos-link" id="waRelativeBtn" href="https://wa.me/4917661566343" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a class="sos-link call" id="callRelativeBtn" href="tel:+491000000">📞 <span id="tCallBtn">Позвонить</span></a>
+            <a class="sos-link" id="waRelativeBtn" href="https://wa.me/4910000000" target="_blank" rel="noopener">💬 WhatsApp</a>
           </div>
         </div>
       </section>
@@ -237,7 +237,7 @@
           <option value="ha">Home Assistant REST API</option>
         </select>
       </div>
-      <div class="form-row"><label>Home Assistant URL</label><input type="text" id="cfgHaUrl" placeholder="https://ha.chebur.shop" /></div>
+      <div class="form-row"><label>Home Assistant URL</label><input type="text" id="cfgHaUrl" placeholder="https://home-asisstant.io" /></div>
       <div class="form-row"><label>Long-Lived Access Token</label><input type="password" id="cfgHaToken" placeholder="Bearer token..." /></div>
       <div class="form-row"><label>Телефон близкого (tel: / WhatsApp)</label><input type="text" id="cfgPhone" value="+4917661566343" /></div>
       <div class="form-row"><label>SOS Flag / Helper (input_boolean.*)</label><input type="text" id="cfgSosActiveEntity" placeholder="input_boolean.caretor_sos_active" /></div>
@@ -286,7 +286,7 @@
         mode: localStorage.getItem("ct_mode") || "demo",
         haUrl: localStorage.getItem("ct_ha_url") || "",
         haToken: localStorage.getItem("ct_ha_token") || "",
-        phone: localStorage.getItem("ct_phone") || "+4917661566343",
+        phone: localStorage.getItem("ct_phone") || "+4910000000",
         sosActiveEntity: localStorage.getItem("ct_sos_active_entity") || "input_boolean.caretor_sos_active",
         sosEntity: localStorage.getItem("ct_sos_entity") || "",
         sosStopEntity: localStorage.getItem("ct_sos_stop_entity") || "",

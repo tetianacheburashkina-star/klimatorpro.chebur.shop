@@ -9,6 +9,57 @@
   <link rel="stylesheet" href="css/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
   <style>
+    /* КРУПНЫЙ DEMO-БАННЕР И КНОПКА WHATSAPP */
+    .kt-demo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.24), rgba(16, 185, 129, 0.2));
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.16);
+    }
+    .kt-demo-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .kt-demo-pill {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.09em;
+      padding: 5px 12px;
+      border-radius: 9px;
+      text-transform: uppercase;
+    }
+    .kt-demo-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .kt-wa-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      background: #10b981;
+      color: #042f2e;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+    }
+    .kt-wa-header-btn:hover { background: #34d399; }
+
     .lamps-container {
       display: flex;
       flex-direction: column;
@@ -547,6 +598,25 @@
       </div>
     </header>
 
+    <!-- DEMO & WHATSAPP BANNER -->
+    <div class="kt-demo-banner" id="ktDemoBanner">
+      <div class="kt-demo-banner-left">
+        <span class="kt-demo-pill">DEMO</span>
+        <span class="kt-demo-text" id="ktDemoBannerText">
+          Demo-Modus von KlimaTor — Smart Home, Module & Einrichtung auf Anfrage
+        </span>
+      </div>
+      <a
+        id="ktHeaderWaBtn"
+        href="https://wa.me/4917661566343?text=Hallo%20Fedor%2C%20ich%20interessiere%20mich%20f%C3%BCr%20KlimaTor%20Smart%20Home."
+        target="_blank"
+        rel="noopener"
+        class="kt-wa-header-btn"
+      >
+        💬 WhatsApp
+      </a>
+    </div>
+
     <!-- SCENARIOS -->
     <section class="scenarios-bar">
       <span class="section-label" data-i18n="scenarios">Szenarien:</span>
@@ -1033,6 +1103,9 @@
 
       const EXTRA_I18N = {
         de: {
+          demoBannerText: "Demo-Modus von KlimaTor — Smart Home, Module & Einrichtung auf Anfrage",
+          demoWaBtn: "💬 WhatsApp",
+          demoWaText: "Hallo Fedor, ich interessiere mich für KlimaTor Smart Home.",
           caretorBtn: "💚 CareTor",
           energyBtn: "⚡ EnergyTor",
           cctvHeading: "Videoüberwachung",
@@ -1105,6 +1178,9 @@
           }
         },
         en: {
+          demoBannerText: "KlimaTor Demo Mode — Smart Home, add-on modules & setup on request",
+          demoWaBtn: "💬 WhatsApp",
+          demoWaText: "Hello Fedor, I am interested in KlimaTor Smart Home.",
           caretorBtn: "💚 CareTor",
           energyBtn: "⚡ EnergyTor",
           cctvHeading: "Video Surveillance",
@@ -1177,6 +1253,9 @@
           }
         },
         ru: {
+          demoBannerText: "Демо-режим KlimaTor — подключение вашего дома, модулей и настройка под ключ",
+          demoWaBtn: "💬 WhatsApp",
+          demoWaText: "Здравствуйте, Фёдор! Интересует умный дом KlimaTor.",
           caretorBtn: "💚 CareTor",
           energyBtn: "⚡ EnergyTor",
           cctvHeading: "Видеонаблюдение",
@@ -1267,6 +1346,13 @@
           if (el) el.textContent = val;
         };
 
+        setTxt("ktDemoBannerText", d.demoBannerText);
+        const headerWaBtn = document.getElementById("ktHeaderWaBtn");
+        if (headerWaBtn) {
+          headerWaBtn.textContent = d.demoWaBtn;
+          headerWaBtn.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(d.demoWaText)}`;
+        }
+
         setTxt("caretorLinkBtn", d.caretorBtn);
         setTxt("energyLinkBtn", d.energyBtn);
         setTxt("cctvCardHeading", d.cctvHeading);
@@ -1348,6 +1434,21 @@
       window.addEventListener("DOMContentLoaded", () => {
         setTimeout(window.applyExtraTranslations, 60);
       });
+    })();
+  </script>
+
+  <!-- АВТОСКРЫТИЕ DEMO-БАННЕРА ПРИ ПЕРЕКЛЮЧЕНИИ РЕЖИМА -->
+  <script>
+    (function () {
+      const banner = document.getElementById("ktDemoBanner");
+      const badge = document.getElementById("connectionBadge");
+      if (!banner || !badge) return;
+      const syncBanner = () => {
+        const isDemo = badge.classList.contains("demo");
+        banner.style.display = isDemo ? "flex" : "none";
+      };
+      syncBanner();
+      new MutationObserver(syncBanner).observe(badge, { attributes: true, attributeFilter: ["class"] });
     })();
   </script>
 

@@ -402,6 +402,78 @@
       display: block;
     }
 
+    /* МОДУЛЬ ПОТРЕБИТЕЛЕЙ И УМНЫХ РОЗЕТОК */
+    .appliances-list {
+      margin-top: 8px;
+      padding-top: 0;
+      border-top: none;
+      max-height: 320px;
+    }
+    .appliance-item-top {
+      margin-bottom: 0;
+    }
+    .appliance-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .appliance-icon {
+      font-size: 1.3rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .appliance-info {
+      min-width: 0;
+    }
+    .appliance-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+    .appliance-status {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    .appliance-status.running {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.42);
+    }
+    .appliance-status.standby {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .appliance-status.done {
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+    .appliance-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .appliance-power {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #38bdf8;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .appliance-power.zero {
+      color: #64748b;
+    }
+
     /* БЛОК №8: ВЫБОР ДОПОЛНИТЕЛЬНЫХ МОДУЛЕЙ ПОД ЗАКАЗ */
     .promo-slot-card {
       background: linear-gradient(155deg, rgba(14, 165, 233, 0.12), rgba(16, 185, 129, 0.08));
@@ -845,6 +917,16 @@
         </div>
       </article>
 
+      <!-- 7b. APPLIANCES & SMART PLUGS -->
+      <article class="card" data-module="appliances">
+        <div class="card-header">
+          <h2>🔌 <span id="appliancesCardHeading">Verbraucher & Smart Plugs</span></h2>
+          <span class="badge-pill" id="appliancesTotalPower">3 300 W</span>
+        </div>
+
+        <div id="appliancesListContainer" class="lamps-container appliances-list"></div>
+      </article>
+
       <!-- 8. PROMO -->
       <article class="card promo-slot-card" data-module="promo">
         <div>
@@ -1142,6 +1224,16 @@
           solarAuto: "⚡ Auto",
           solarCharge: "🔋 Laden",
           solarEco: "🌙 Sparmodus",
+          appliancesHeading: "Verbraucher & Smart Plugs",
+          applianceStatusRunning: "Läuft",
+          applianceStatusStandby: "Standby",
+          applianceStatusDone: "Fertig",
+          applianceWasher: "Waschmaschine",
+          applianceDishwasher: "Geschirrspüler",
+          applianceBoiler: "Boiler / Heizung",
+          applianceFridgeCoffee: "Kühlschrank / Kaffeemaschine",
+          applianceOn: "EIN",
+          applianceOff: "AUS",
           promoTitle: "Ihr Wunsch-Modul",
           promoBadge: "CUSTOM PRO",
           promoLead: "Dieser Platz gehört Ihren Ideen! Wir integrieren beliebige Geräte direkt in Ihr Panel:",
@@ -1217,6 +1309,16 @@
           solarAuto: "⚡ Auto",
           solarCharge: "🔋 Charge",
           solarEco: "🌙 Eco Save",
+          appliancesHeading: "Appliances & Smart Plugs",
+          applianceStatusRunning: "Running",
+          applianceStatusStandby: "Standby",
+          applianceStatusDone: "Finished",
+          applianceWasher: "Washing Machine",
+          applianceDishwasher: "Dishwasher",
+          applianceBoiler: "Boiler / Heater",
+          applianceFridgeCoffee: "Fridge / Coffee Maker",
+          applianceOn: "ON",
+          applianceOff: "OFF",
           promoTitle: "Custom Expansion Slot",
           promoBadge: "CUSTOM PRO",
           promoLead: "Reserve this space for your home! We integrate any smart equipment directly into your panel:",
@@ -1292,6 +1394,16 @@
           solarAuto: "⚡ Авто",
           solarCharge: "🔋 Заряд АКБ",
           solarEco: "🌙 Эконом",
+          appliancesHeading: "Потребители и умные розетки",
+          applianceStatusRunning: "Работает",
+          applianceStatusStandby: "Ожидание",
+          applianceStatusDone: "Завершено",
+          applianceWasher: "Стиральная машина",
+          applianceDishwasher: "Посудомойка",
+          applianceBoiler: "Бойлер / Подогрев",
+          applianceFridgeCoffee: "Холодильник / Кофемашина",
+          applianceOn: "ВКЛ",
+          applianceOff: "ВЫКЛ",
           promoTitle: "Ваш будущий модуль",
           promoBadge: "ПОД ЗАКАЗ",
           promoLead: "Это место для ваших задач! Подключим любое оборудование дома прямо в эту панель:",
@@ -1386,6 +1498,11 @@
         setTxt("solarModeAuto", d.solarAuto);
         setTxt("solarModeCharge", d.solarCharge);
         setTxt("solarModeEco", d.solarEco);
+
+        setTxt("appliancesCardHeading", d.appliancesHeading);
+        if (typeof window.ktRefreshAppliancesUI === "function") {
+          window.ktRefreshAppliancesUI();
+        }
 
         setTxt("promoTitle", d.promoTitle);
         setTxt("promoBadge", d.promoBadge);
@@ -1745,6 +1862,9 @@
       const solarTodayKwh = document.getElementById("solarTodayKwh");
       const solarSavedEur = document.getElementById("solarSavedEur");
 
+      const appliancesListContainer = document.getElementById("appliancesListContainer");
+      const appliancesTotalPower = document.getElementById("appliancesTotalPower");
+
       const haExtSection = document.getElementById("ha-extended-section");
       const haExtStatus = document.getElementById("haExtStatus");
       const haExtGrid = document.getElementById("haExtGrid");
@@ -1892,6 +2012,271 @@
           addLog(`☀️ Solar Mode: ${btn.dataset.solarMode.toUpperCase()}`);
         });
       });
+
+      /* ПОТРЕБИТЕЛИ И УМНЫЕ РОЗЕТКИ */
+      const demoAppliances = [
+        {
+          id: "washer",
+          icon: "🫧",
+          nameKey: "applianceWasher",
+          fallbackName: "Waschmaschine",
+          on: true,
+          status: "running",
+          offStatus: "done",
+          activeWatts: 1450,
+          watts: 1450
+        },
+        {
+          id: "dishwasher",
+          icon: "🍽️",
+          nameKey: "applianceDishwasher",
+          fallbackName: "Geschirrspüler",
+          on: false,
+          status: "done",
+          offStatus: "done",
+          activeWatts: 1180,
+          watts: 0
+        },
+        {
+          id: "boiler",
+          icon: "🔥",
+          nameKey: "applianceBoiler",
+          fallbackName: "Boiler / Heizung",
+          on: true,
+          status: "running",
+          offStatus: "standby",
+          activeWatts: 1850,
+          watts: 1850
+        },
+        {
+          id: "fridge_coffee",
+          icon: "☕",
+          nameKey: "applianceFridgeCoffee",
+          fallbackName: "Kühlschrank / Kaffeemaschine",
+          on: false,
+          status: "standby",
+          offStatus: "standby",
+          activeWatts: 1100,
+          watts: 0
+        }
+      ];
+
+      function normalizeApplianceKey(entityId) {
+        return String(entityId || "")
+          .replace(/^(switch|sensor)\./, "")
+          .toLowerCase()
+          .replace(/_(switch|socket|plug|relay|outlet|power|watt|watts|consumption|current_consumption|load|energy)$/g, "")
+          .replace(/_(power|watt|watts|consumption|switch|plug|socket)$/g, "");
+      }
+
+      function guessApplianceIcon(text) {
+        const t = String(text || "").toLowerCase();
+        if (/wash|wasch|стир|laundry/.test(t)) return "🫧";
+        if (/dish|geschirr|spul|spül|посуд/.test(t)) return "🍽️";
+        if (/boil|heat|heiz|water|бойлер|подогрев|нагрев/.test(t)) return "🔥";
+        if (/coffee|kaffee|кофе|espresso/.test(t)) return "☕";
+        if (/fridge|kuhl|kühl|холод|freezer/.test(t)) return "🧊";
+        return "🔌";
+      }
+
+      function getApplianceDict() {
+        const d = typeof window.getKtExtraDict === "function" ? window.getKtExtraDict() : {};
+        return {
+          running: d.applianceStatusRunning || "Läuft",
+          standby: d.applianceStatusStandby || "Standby",
+          done: d.applianceStatusDone || "Fertig",
+          on: d.applianceOn || "ON",
+          off: d.applianceOff || "OFF",
+          dict: d
+        };
+      }
+
+      function getHaAppliancesFromCache() {
+        if (!Array.isArray(lastHAStatesCache) || lastHAStatesCache.length === 0) return [];
+
+        const haSwitches = lastHAStatesCache.filter(s =>
+          s.entity_id.startsWith("switch.") &&
+          !CAMERA_SWITCH_IGNORE_RE.test(s.entity_id) &&
+          s.state !== "unavailable"
+        );
+
+        const haPowerSensors = lastHAStatesCache.filter(s =>
+          s.entity_id.startsWith("sensor.") &&
+          s.attributes?.unit_of_measurement === "W" &&
+          !EXT_IGNORE_RE.test(s.entity_id) &&
+          !/solar|pv|inverter|sun/i.test(s.entity_id) &&
+          !isNaN(parseFloat(s.state))
+        );
+
+        const usedSensorIds = new Set();
+        const items = [];
+
+        haSwitches.forEach(sw => {
+          const swKey = normalizeApplianceKey(sw.entity_id);
+          const swName = sw.attributes?.friendly_name || sw.entity_id;
+          const swTokens = swKey.split("_").filter(tok => tok.length > 2);
+
+          let matchedSensor = haPowerSensors.find(sen =>
+            !usedSensorIds.has(sen.entity_id) &&
+            normalizeApplianceKey(sen.entity_id) === swKey
+          );
+
+          if (!matchedSensor && swTokens.length > 0) {
+            matchedSensor = haPowerSensors.find(sen => {
+              if (usedSensorIds.has(sen.entity_id)) return false;
+              const senKey = normalizeApplianceKey(sen.entity_id);
+              return swTokens.some(tok => senKey.includes(tok));
+            });
+          }
+
+          let watts = 0;
+          let powerEntityId = "";
+          if (matchedSensor) {
+            usedSensorIds.add(matchedSensor.entity_id);
+            watts = Math.max(0, Math.round(parseFloat(matchedSensor.state) || 0));
+            powerEntityId = matchedSensor.entity_id;
+          }
+
+          const isOn = sw.state === "on";
+          let status = "standby";
+          if (isOn) {
+            status = (!matchedSensor || watts > 5) ? "running" : "standby";
+          } else {
+            status = "done";
+          }
+
+          items.push({
+            isHa: true,
+            entityId: sw.entity_id,
+            powerEntityId,
+            icon: guessApplianceIcon(`${swName} ${sw.entity_id}`),
+            name: swName,
+            on: isOn,
+            hasSwitch: true,
+            status,
+            watts: isOn ? watts : 0
+          });
+        });
+
+        haPowerSensors.forEach(sen => {
+          if (usedSensorIds.has(sen.entity_id)) return;
+          const watts = Math.max(0, Math.round(parseFloat(sen.state) || 0));
+          const senName = sen.attributes?.friendly_name || sen.entity_id;
+          const isRunning = watts > 5;
+          items.push({
+            isHa: true,
+            entityId: sen.entity_id,
+            powerEntityId: sen.entity_id,
+            icon: guessApplianceIcon(`${senName} ${sen.entity_id}`),
+            name: senName,
+            on: isRunning,
+            hasSwitch: false,
+            status: isRunning ? "running" : "standby",
+            watts
+          });
+        });
+
+        return items;
+      }
+
+      function renderAppliancesCard() {
+        if (!appliancesListContainer) return;
+
+        const ad = getApplianceDict();
+        const isHaMode = state.mode === "local" || state.mode === "cloud";
+        const haItems = isHaMode ? getHaAppliancesFromCache() : [];
+        const useHa = isHaMode && haItems.length > 0;
+
+        const list = useHa
+          ? haItems
+          : demoAppliances.map(item => ({
+              isHa: false,
+              id: item.id,
+              icon: item.icon,
+              name: ad.dict[item.nameKey] || item.fallbackName,
+              on: item.on,
+              hasSwitch: true,
+              status: item.status,
+              watts: item.on ? item.watts : 0
+            }));
+
+        const totalWatts = list.reduce((sum, item) => sum + (item.on ? Math.max(0, Math.round(item.watts || 0)) : 0), 0);
+        if (appliancesTotalPower) {
+          appliancesTotalPower.textContent = `${totalWatts.toLocaleString("de-DE")} W`;
+          appliancesTotalPower.classList.toggle("secure", totalWatts > 0);
+        }
+
+        appliancesListContainer.innerHTML = "";
+
+        list.forEach((item, idx) => {
+          const statusLabel = item.status === "running"
+            ? ad.running
+            : (item.status === "done" ? ad.done : ad.standby);
+          const powerVal = item.on ? Math.max(0, Math.round(item.watts || 0)) : 0;
+          const subEntity = item.isHa
+            ? `<span class="lamp-sub">${escapeAttr(item.powerEntityId || item.entityId)}</span>`
+            : "";
+
+          const row = document.createElement("div");
+          row.className = "lamp-item";
+          row.innerHTML = `
+            <div class="lamp-item-top appliance-item-top">
+              <div class="appliance-left">
+                <span class="appliance-icon">${item.icon}</span>
+                <div class="appliance-info">
+                  <div class="lamp-title">${escapeAttr(item.name)}</div>
+                  <div class="appliance-meta">
+                    <span class="appliance-status ${escapeAttr(item.status)}">${escapeAttr(statusLabel)}</span>
+                    ${subEntity}
+                  </div>
+                </div>
+              </div>
+              <div class="appliance-right">
+                <span class="appliance-power ${powerVal === 0 ? "zero" : ""}">${powerVal.toLocaleString("de-DE")} W</span>
+                ${item.hasSwitch ? `
+                <label class="switch">
+                  <input type="checkbox" class="appliance-switch-cb" data-app-idx="${idx}" ${item.on ? "checked" : ""} />
+                  <span class="switch-slider"></span>
+                </label>` : ""}
+              </div>
+            </div>
+          `;
+          appliancesListContainer.appendChild(row);
+        });
+
+        appliancesListContainer.querySelectorAll(".appliance-switch-cb").forEach(cb => {
+          cb.addEventListener("change", (e) => {
+            const idx = parseInt(e.target.dataset.appIdx, 10);
+            const turnOn = e.target.checked;
+
+            if (useHa) {
+              const target = haItems[idx];
+              if (!target) return;
+              const cached = lastHAStatesCache.find(s => s.entity_id === target.entityId);
+              if (cached) cached.state = turnOn ? "on" : "off";
+              renderAppliancesCard();
+              sendHACommand(target.entityId, turnOn, null, target.name).then(() => {
+                setTimeout(() => syncHomeAssistantDevices(false, true), 500);
+              });
+              return;
+            }
+
+            const app = demoAppliances[idx];
+            if (!app) return;
+            app.on = turnOn;
+            app.status = turnOn ? "running" : app.offStatus;
+            app.watts = turnOn ? app.activeWatts : 0;
+
+            const curAd = getApplianceDict();
+            const appName = curAd.dict[app.nameKey] || app.fallbackName;
+            const totalAfter = demoAppliances.reduce((sum, a) => sum + (a.on ? a.watts : 0), 0);
+            addLog(`🔌 ${appName}: ${turnOn ? curAd.on : curAd.off} (${app.watts} W • Σ ${totalAfter} W)`);
+            renderAppliancesCard();
+          });
+        });
+      }
+
+      window.ktRefreshAppliancesUI = renderAppliancesCard;
 
       /* МУЗЫКА И АУДИО */
       function updateAudioUI(playing, titleOverride = null, subOverride = null) {
@@ -2707,6 +3092,7 @@
           renderCamerasGrid();
           syncMediaPlayersFromHA();
           updateSolarCardFromHA();
+          renderAppliancesCard();
           return;
         }
         try {
@@ -2752,6 +3138,7 @@
           renderCamerasGrid();
           syncMediaPlayersFromHA();
           updateSolarCardFromHA();
+          renderAppliancesCard();
 
           const extEntities = allStates.filter(s => {
             if (!EXT_PREFIXES.some(prefix => s.entity_id.startsWith(prefix))) return false;
@@ -3313,6 +3700,7 @@
         renderDashboardLamps();
         renderCamerasGrid();
         updateSolarCardFromHA();
+        renderAppliancesCard();
         updateHeaderStatus();
         addLog(`Settings saved (${state.mode.toUpperCase()})`);
 
@@ -3466,6 +3854,7 @@
         updateLockUI(false);
         updateAudioUI(false);
         updateSolarCardFromHA();
+        renderAppliancesCard();
         syncModeVisibility();
         renderSettingsHaLamps();
         renderSettingsCameras();
